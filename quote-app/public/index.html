@@ -1,0 +1,32 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Frases Motivacionales</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <div class="container">
+        <div class="loader"></div>
+        <form id="addQuoteForm">
+            <div class="form-group">
+                <textarea 
+                    id="quoteText" 
+                    placeholder="Escribe una nueva frase motivacional..."
+                    required
+                ></textarea>
+            </div>
+            <button type="submit">Agregar Frase</button>
+        </form>
+        
+        <div id="messageContainer"></div>
+        
+        <div class="quote-container hidden">
+            <p id="quote-text"></p>
+            <button id="new-quote">Nueva Frase Inspiradora</button>
+        </div>
+    </div>
+    <script src="app.js"></script>
+</body>
+</html>

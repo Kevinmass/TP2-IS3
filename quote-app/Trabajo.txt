@@ -1,0 +1,87 @@
+Trabajo Práctico 02 – Introducción a Docker (2025)
+🎯 Objetivo
+Aplicar y demostrar el uso práctico de Docker mediante un caso simulado de trabajo en equipo.
+Este trabajo se aprueba solo si podés explicar qué hiciste, por qué lo hiciste y cómo lo resolviste.
+
+🧩 Escenario
+Recibiste las siguientes tareas como parte de un equipo de desarrollo que trabaja con aplicaciones containerizadas:
+
+Elegir una aplicación web en la tecnología que prefieras y containerizarla.
+
+Integrar una base de datos en contenedor para desarrollo local.
+
+Configurar el despliegue de la aplicación en dos entornos diferentes (QA y PROD) usando la misma imagen.
+
+Asegurar persistencia de datos mediante volúmenes.
+
+Configurar variables de entorno para que la misma imagen pueda comportarse de forma diferente en QA y PROD.
+
+Preparar una versión estable lista para despliegue.
+
+
+📋 Tareas que debés cumplir
+
+1. Elegir y preparar tu aplicación
+Elegí una aplicación web para containerizar (puede ser propia, de un tutorial, o un proyecto simple)
+Creá un repositorio en GitHub para tu proyecto
+Configurá tu entorno Docker y dejá constancia en el archivo decisiones.md de cómo lo hiciste y por qué elegiste esa aplicación.
+
+2. Construir una imagen personalizada
+Creá un Dockerfile para la aplicación.
+Elegí la imagen base que consideres más adecuada (justificá tu elección en decisiones.md).
+Etiquetá la imagen con tu usuario de Docker Hub y un tag significativo.
+Explicá en decisiones.md las instrucciones utilizadas y el porqué de la estructura del Dockerfile.
+
+3. Publicar la imagen en Docker Hub
+Subí la imagen a tu cuenta de Docker Hub.
+Explicá en decisiones.md la estrategia de versionado de imágenes.
+
+4. Integrar una base de datos en contenedor
+Elegí la base de datos que prefieras (PostgreSQL, MySQL, MongoDB, SQL Server, etc.)
+Montá un volumen persistente para datos.
+Mostrá cómo conectaste la aplicación al contenedor de base de datos.
+Justificá en decisiones.md por qué elegiste esa base de datos.
+
+5. Configurar QA y PROD con la misma imagen
+Usá variables de entorno para que la misma imagen corra con diferentes configuraciones según el entorno (ej: cadenas de conexión, modos de log, etc.).
+Correr dos contenedores simultáneamente (uno QA y uno PROD) usando la misma imagen, cada uno con su configuración.
+Justificar en decisiones.md cómo definiste las variables de entorno y cómo se aplican.
+
+6. Preparar un entorno reproducible con docker-compose
+Creá un archivo docker-compose.yml que levante:
+La app en QA
+La app en PROD
+La base de datos correspondiente
+Configurá volúmenes y variables de entorno en docker-compose.yml.
+Documentá cómo asegurarías que este entorno se ejecute igual en cualquier máquina.
+
+7. Crear una versión etiquetada
+Etiquetá la imagen de la aplicación con un tag v1.0 y actualizá el docker-compose.yml para usar esa versión.
+Explicá la convención de versionado elegida.
+
+
+📄 Entregables
+Repositorio en GitHub con:
+Dockerfile funcional.
+docker-compose.yml para QA y PROD.
+Imágenes publicadas en Docker Hub con al menos dos tags (uno de desarrollo y uno estable).
+Configuración de volúmenes y variables de entorno.
+README.md con instrucciones detalladas de cómo:
+Construir las imágenes
+Ejecutar los contenedores
+Acceder a la aplicación (URLs, puertos)
+Conectarse a la base de datos
+Verificar que todo funciona correctamente
+Archivo decisiones.md explicando:
+Elección de la aplicación y tecnología utilizada.
+Elección de imagen base y justificación.
+Elección de base de datos y justificación.
+Estructura y justificación del Dockerfile.
+Configuración de QA y PROD (variables de entorno).
+Estrategia de persistencia de datos (volúmenes).
+Estrategia de versionado y publicación.
+Evidencia de funcionamiento: capturas de pantalla o logs mostrando:
+La aplicación corriendo en ambos entornos
+Conexión exitosa a la base de datos
+Datos persistiendo entre reinicios de contenedor
+Problemas y soluciones.
