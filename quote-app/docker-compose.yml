@@ -1,33 +1,69 @@
 version: '3.8'
 
 services:
-  app:
-    build: .
+  app_qa:
+    build:
+      context: .
+      dockerfile: Dockerfile
     ports:
-      - "${APP_PORT}:3000"
+      - "3001:3000"
     environment:
-      - NODE_ENV=${ENV}
-      - DB_HOST=db
-      - DB_NAME=${DB_NAME}
-      - DB_USER=${DB_USER}
-      - DB_PASSWORD=${DB_PASSWORD}
+      - NODE_ENV=testing
+      - DB_HOST=db_qa
+      - DB_NAME=app_qa
+      - DB_USER=qa_user
+      - DB_PASSWORD=qa_password
     depends_on:
-      db:
+      db_qa:
         condition: service_healthy
 
-  db:
+  app_prod:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    image: usuario/app:v1.0
+    ports:
+      - "3000:3000"
+    environment:
+      - NODE_ENV=production
+      - DB_HOST=db_prod
+      - DB_NAME=app_prod
+      - DB_USER=prod_user
+      - DB_PASSWORD=prod_password
+    depends_on:
+      db_prod:
+        condition: service_healthy
+
+  db_qa:
     image: postgres:15
     environment:
-      POSTGRES_DB: ${DB_NAME}
-      POSTGRES_USER: ${DB_USER}
-      POSTGRES_PASSWORD: ${DB_PASSWORD}
+      POSTGRES_DB: app_qa
+      POSTGRES_USER: qa_user
+      POSTGRES_PASSWORD: qa_password
     healthcheck:
-      test: ["CMD-SHELL", "PGPASSWORD=${POSTGRES_PASSWORD} pg_isready -U ${POSTGRES_USER} -d ${POSTGRES_DB}"]
+      test: ["CMD-SHELL", "PGPASSWORD=qa_password pg_isready -U qa_user -d app_qa"]
       interval: 5s
       timeout: 5s
       retries: 5
     volumes:
-      - postgres_data:/var/lib/postgresql/data
+      - postgres_qa_data:/var/lib/postgresql/data
+
+  db_prod:
+    image: postgres:15
+    environment:
+      POSTGRES_DB: app_prod
+      POSTGRES_USER: prod_user
+      POSTGRES_PASSWORD: prod_password
+    healthcheck:
+      test: ["CMD-SHELL", "PGPASSWORD=prod_password pg_isready -U prod_user -d app_prod"]
+      interval: 5s
+      timeout: 5s
+      retries: 5
+    volumes:
+      - postgres_prod_data:/var/lib/postgresql/data
 
 volumes:
-  postgres_data:
+  postgres_qa_data:
+    driver: local
+  postgres_prod_data:
+    driver: local
