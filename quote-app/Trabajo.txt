@@ -61,17 +61,21 @@ Explicá la convención de versionado elegida.
 
 
 📄 Entregables
+
 Repositorio en GitHub con:
 Dockerfile funcional.
 docker-compose.yml para QA y PROD.
+
 Imágenes publicadas en Docker Hub con al menos dos tags (uno de desarrollo y uno estable).
 Configuración de volúmenes y variables de entorno.
+
 README.md con instrucciones detalladas de cómo:
 Construir las imágenes
 Ejecutar los contenedores
 Acceder a la aplicación (URLs, puertos)
 Conectarse a la base de datos
 Verificar que todo funciona correctamente
+
 Archivo decisiones.md explicando:
 Elección de la aplicación y tecnología utilizada.
 Elección de imagen base y justificación.
@@ -80,8 +84,11 @@ Estructura y justificación del Dockerfile.
 Configuración de QA y PROD (variables de entorno).
 Estrategia de persistencia de datos (volúmenes).
 Estrategia de versionado y publicación.
+
 Evidencia de funcionamiento: capturas de pantalla o logs mostrando:
 La aplicación corriendo en ambos entornos
 Conexión exitosa a la base de datos
 Datos persistiendo entre reinicios de contenedor
 Problemas y soluciones.
+
+

@@ -10,7 +10,7 @@
 - PostgreSQL ofrece robustez y compatibilidad con ORMs como Sequelize
 
 ## 2. Dockerfile
-```dockerfile
+
 FROM node:18-alpine AS builder
 WORKDIR /usr/src/app
 COPY package*.json ./
@@ -29,7 +29,7 @@ COPY --from=builder /usr/src/app/config ./config
 RUN npm install -g sequelize-cli
 EXPOSE 3000
 CMD ["sh", "-c", "sequelize db:migrate && node server.js"]
-```
+
 
 **Justificación técnica:**
 1. **Multi-stage build:**
@@ -49,13 +49,13 @@ CMD ["sh", "-c", "sequelize db:migrate && node server.js"]
    - Solo copia archivos necesarios para producción
 
 ## 3. Estrategia de Versiones
-```bash
+
 # Desarrollo
 docker build -t usuario/app:dev .
 
 # Producción 
 docker build -t usuario/app:v1.0 .
-```
+
 
 **Versionado semántico:**
 - vMAYOR.MENOR.PARCHE
@@ -63,7 +63,7 @@ docker build -t usuario/app:v1.0 .
 
 ## 4. Configuración Multi-Entorno
 **Variables clave:**
-```env
+
 # .env.prod
 NODE_ENV=production
 DB_HOST=prod_db
@@ -73,19 +73,19 @@ PORT=3000
 NODE_ENV=testing
 DB_HOST=qa_db
 PORT=3001
-```
+
 
 **Implementación:**
 - Uso de dotenv en server.js
 - Configuración especifica por entorno en docker-compose
 
 ## 5. Persistencia de Datos
-```yaml
+
 # docker-compose.yml
 volumes:
   postgres_data:
     driver: local
-```
+
 
 **Estrategia:**
 - Volumen nombrado para datos de PostgreSQL
