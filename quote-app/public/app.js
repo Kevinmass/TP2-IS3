@@ -35,6 +35,11 @@ document.getElementById('addQuoteForm').addEventListener('submit', async (e) => 
   }
 });
 
+/**
+ * Muestra un mensaje temporal en la interfaz de usuario
+ * @param {string} text - El texto del mensaje a mostrar
+ * @param {string} type - Tipo de mensaje ('success', 'error', 'info') por defecto 'info'
+ */
 function showMessage(text, type = 'info') {
   messageContainer.textContent = text;
   messageContainer.className = `message ${type}`;
@@ -49,7 +54,11 @@ document.addEventListener('DOMContentLoaded', () => {
     showNewQuote();
 });
 
-// Mantener la función loadQuotes para actualizar la lista
+/**
+ * Carga todas las frases desde la API (función auxiliar para futuras funcionalidades)
+ * Actualmente no actualiza la UI pero mantiene la lista local sincronizada
+ * @returns {Promise<void>} No retorna valor, maneja errores internamente
+ */
 function loadQuotes() {
   fetch('/api/quotes')
     .then(response => response.json())
@@ -71,15 +80,28 @@ document.addEventListener('DOMContentLoaded', () => {
     });
 });
 
+/**
+ * Muestra el indicador de carga y oculta el contenedor de frases
+ * Se utiliza durante las transiciones de carga de nuevas frases
+ */
 function showLoader() {
     document.querySelector('.loader').style.display = 'block';
     document.querySelector('.quote-container').classList.add('hidden');
 }
 
+/**
+ * Oculta el indicador de carga
+ * Se llama después de completar la carga de una nueva frase
+ */
 function hideLoader() {
     document.querySelector('.loader').style.display = 'none';
 }
 
+/**
+ * Obtiene y muestra una nueva frase motivacional aleatoria
+ * Actualiza el DOM con la nueva frase y maneja la UI de carga
+ * @returns {Promise<void>} No retorna valor, actualiza la interfaz directamente
+ */
 async function showNewQuote() {
     const quote = await fetchRandomQuote();
     document.getElementById('quote-text').textContent = quote;
@@ -87,18 +109,22 @@ async function showNewQuote() {
     document.querySelector('.quote-container').classList.remove('hidden');
 }
 
-// Fetch a random quote from the backend API
+/**
+ * Obtiene una frase aleatoria desde la API del backend
+ * Realiza la selección aleatoria en el frontend para simular frases aleatorias
+ * @returns {Promise<string>} Frase motivacional aleatoria o mensaje de error/fallback
+ */
 async function fetchRandomQuote() {
     try {
         const response = await fetch('/api/quotes');
         if (!response.ok) throw new Error('Error al obtener frases');
-        
+
         const quotes = await response.json();
-        
+
         if (!Array.isArray(quotes) || quotes.length === 0) {
             return "La base de datos está vacía. ¡Agrega tu primera frase motivacional!";
         }
-        
+
         // Seleccionar índice aleatorio del array recibido
         const randomIndex = Math.floor(Math.random() * quotes.length);
         return quotes[randomIndex];

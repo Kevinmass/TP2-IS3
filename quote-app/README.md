@@ -1,81 +1,179 @@
-# Aplicación de Frases 
+# Quote App - API de Frases Motivacionales
+
+Aplicación Node.js con Express que proporciona una API REST para gestionar frases motivacionales, junto con una interfaz web simple para interactuar con ella.
+
+## Arquitectura
+
+- **Backend**: Servidor Express.js con Sequelize ORM
+- **Base de Datos**: PostgreSQL
+- **Frontend**: HTML/CSS/JavaScript vanilla
+- **Contenedorización**: Docker y Docker Compose
 
 ## Requisitos Previos
+
 - Docker 20.10+
 - Docker Compose 2.12+
-- Cuenta en Docker Hub
+- Node.js 16+ (para desarrollo local)
 
-## 🛠️ Construcción de Imágenes
+## Instalación y Configuración
 
-**Imagen de desarrollo:**
+### Usando Docker (Recomendado)
 
-docker build -t usuario/app:dev .
+1. **Construir y ejecutar los servicios**:
+   ```bash
+   docker-compose up -d --build
+   ```
 
+2. **Acceder a la aplicación**:
+   - **Entorno QA**: http://localhost:3001
+   - **Entorno Producción**: http://localhost:3000
 
-**Imagen de producción:**
+### Desarrollo Local
 
-docker build -t usuario/app:v1.0 .
+1. **Instalar dependencias**:
+   ```bash
+   npm install
+   ```
 
+2. **Configurar variables de entorno**:
+   Crear un archivo `.env` en la raíz del proyecto:
+   ```
+   DB_HOST=localhost
+   DB_NAME=quotes_db
+   DB_USER=your_user
+   DB_PASSWORD=your_password
+   PORT=3000
+   ```
 
-## 🚀 Ejecución de Entornos
+3. **Ejecutar la aplicación**:
+   ```bash
+   npm start
+   ```
 
-**Levantar ambiente completo (QA + PROD):**
+## API Endpoints
 
-# Primero construir las imágenes
-docker-compose build
+### GET /api/quotes
+Obtiene todas las frases motivacionales.
 
-# Luego iniciar los contenedores
-docker-compose up -d
+**Respuesta** (200):
+```json
+[
+  "La perseverancia es la clave del éxito.",
+  "Cada día es una nueva oportunidad."
+]
+```
 
-# O en un solo paso:
-docker-compose up -d --build
+### POST /api/quotes
+Crea una nueva frase motivacional.
 
+**Cuerpo**:
+```json
+{
+  "text": "Tu frase motivacional aquí"
+}
+```
 
-**Ver logs en tiempo real:**
+**Respuestas**:
+- `201`: Frase creada exitosamente
+- `400`: Texto requerido o inválido
+- `500`: Error interno del servidor
 
-docker-compose logs -f
+### GET /health
+Verifica el estado de la aplicación.
 
+**Respuesta** (200):
+```json
+{
+  "status": "healthy",
+  "timestamp": "2025-11-10T12:37:38.000Z"
+}
+```
 
-## 🔌 Acceso a la Aplicación
-| Entorno | URL               | Puerto |
-|---------|-------------------|--------|
-| QA      | http://localhost:3001 | 3001   |
-| PROD    | http://localhost:3000 | 3000   |
+## Gestión de Base de Datos
 
-## 📦 Conexión a Bases de Datos
+### Conectar a PostgreSQL
 
-# QA
+**Entorno QA**:
+```bash
 docker exec -it quote-app_db_qa_1 psql -U qa_user -d app_qa
+```
 
-# PROD
+**Entorno Producción**:
+```bash
 docker exec -it quote-app_db_prod_1 psql -U prod_user -d app_prod
+```
 
+### Migraciones Sequelize
 
-## 🔍 Verificación de Funcionamiento
-1. Ejecutar test de salud:
+Para ejecutar migraciones manualmente:
+```bash
+npx sequelize-cli db:migrate
+```
 
+## Comandos Útiles
+
+```bash
+# Ver estado de contenedores
 docker-compose ps
 
-2. Verificar logs de migraciones:
+# Ver logs en tiempo real
+docker-compose logs -f
 
-docker logs quote-app_app_qa_1
+# Ver logs de un servicio específico
+docker-compose logs app_qa
 
+# Detener servicios
+docker-compose down
 
-## 🏷️ Estrategia de Versiones
-- `dev`: Última versión en desarrollo
-- `v1.0`: Versión estable actual
+# Reconstruir y reiniciar
+docker-compose up -d --build
 
-⚠️ **Importante:** Las credenciales de los entornos se configuran mediante variables en docker-compose.yml
+# Limpiar volúmenes
+docker-compose down -v
+```
 
+## Estructura del Proyecto
 
-## Imagenes desde docker
+```
+quote-app/
+├── server.js              # Servidor principal
+├── package.json           # Dependencias y scripts
+├── docker-compose.yml     # Configuración multi-entorno
+├── Dockerfile             # Imagen Docker
+├── public/                # Archivos estáticos
+│   ├── index.html        # Interfaz web
+│   ├── app.js            # Lógica frontend
+│   └── styles.css        # Estilos CSS
+├── config/                # Configuración Sequelize
+├── migrations/            # Migraciones de BD
+└── README.md             # Este archivo
+```
 
-docker push massholder/dev-app:dev
+## Funcionalidades
 
-docker push massholder/prod-app:v1.0
+- ✅ Obtener frases motivacionales aleatorias
+- ✅ Agregar nuevas frases a la colección
+- ✅ Interfaz web responsive
+- ✅ Persistencia en PostgreSQL
+- ✅ Configuración Docker para QA/Prod
+- ✅ Health check endpoint
 
-## Traer imagenes
+## Problemas Conocidos
 
-docker pull massholder/dev-app:dev
+1. **Frases Aleatorias**: La selección aleatoria se realiza en el frontend, lo que puede causar repeticiones si el conjunto de datos es pequeño.
+2. **Error POST**: En ocasiones, la creación de frases falla con error 500 debido a problemas de conexión a BD.
 
-docker pull massholder/prod-app:v1.0
+## Desarrollo
+
+Para contribuir al desarrollo:
+
+1. Clonar el repositorio
+2. Crear rama feature: `git checkout -b feature/nueva-funcionalidad`
+3. Realizar cambios
+4. Ejecutar pruebas
+5. Hacer commit y push
+6. Crear Pull Request
+
+## Licencia
+
+Proyecto académico - Sin licencia específica.
